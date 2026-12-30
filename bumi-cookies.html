@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bumi Cookies - Cookies lezat, fresh, dan dibuat dengan bahan berkualitas. Pesan langsung via WhatsApp.">
+  <title>Bumi Cookies | Cookies Lezat & Fresh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #FBF6F1;
+      --brown: #6B3F2A;
+      --brown-dark: #4A2A1C;
+      --caramel: #D89A6A;
+      --caramel-soft: #F0D9C8;
+      --text: #3E2C23;
+      --muted: #7A6A60;
+      --white: #FFFFFF;
+      --shadow: 0 10px 30px rgba(74, 42, 28, 0.08);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text); background: var(--cream); line-height: 1.6; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+
+    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(251,246,241,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(107,63,42,0.08); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--brown-dark); }
+    .brand-mark { width: 42px; height: 42px; background: var(--caramel-soft); border-radius: 12px; display: grid; place-items: center; font-size: 1.3rem; }
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; font-weight: 600; font-size: 0.95rem; color: var(--brown); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 26px; border-radius: 999px; font-weight: 700; font-size: 0.95rem; border: none; cursor: pointer; transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease; white-space: nowrap; font-family: inherit; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--brown); color: #fff; box-shadow: 0 8px 20px rgba(107,63,42,0.22); }
+    .btn-primary:hover { background: var(--brown-dark); }
+    .btn-outline { background: transparent; color: var(--brown); border: 1.5px solid rgba(107,63,42,0.35); }
+    .btn-outline:hover { background: rgba(107,63,42,0.05); }
+    .btn-small { padding: 12px 20px; font-size: 0.9rem; width: 100%; }
+
+    .hero { padding: 28px 0 24px; }
+    .hero-banner { position: relative; min-height: 560px; border-radius: 28px; overflow: hidden; display: flex; align-items: flex-end; background: #c9b09a; box-shadow: 0 20px 50px rgba(74,42,28,0.16); isolation: isolate; }
+    .hero-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; filter: saturate(0.9) brightness(0.82); z-index: 0; }
+    .hero-banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(45,25,16,0.72) 0%, rgba(45,25,16,0.45) 42%, rgba(45,25,16,0.10) 100%), linear-gradient(180deg, rgba(45,25,16,0.05) 0%, rgba(45,25,16,0.25) 100%); z-index: 1; }
+    .hero-content { position: relative; z-index: 2; padding: 56px; max-width: 640px; color: #fff; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 0.85rem; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: #F6E6D8; margin-bottom: 18px; }
+    .eyebrow::before { content: ''; width: 28px; height: 2px; background: #F0C9A8; border-radius: 2px; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.12; margin-bottom: 18px; letter-spacing: -0.5px; }
+    .hero p { font-size: 1.08rem; color: #F3EAE3; max-width: 500px; margin-bottom: 30px; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .hero-actions .btn-primary { background: #F2DCC8; color: var(--brown-dark); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+    .hero-actions .btn-primary:hover { background: #fff; }
+    .hero-actions .btn-outline { border-color: rgba(255,255,255,0.55); color: #fff; }
+    .hero-actions .btn-outline:hover { background: rgba(255,255,255,0.1); }
+    .hero-note { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 0.88rem; color: #F0E4D9; }
+    .hero-note span { display: inline-flex; align-items: center; gap: 8px; }
+    .hero-note .dot { width: 5px; height: 5px; background: #F0C9A8; border-radius: 50%; }
+
+    .section { padding: 72px 0; }
+    .section-header { text-align: center; max-width: 620px; margin: 0 auto 46px; }
+    .section-label { display: inline-block; font-size: 0.8rem; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: #A06A4A; margin-bottom: 14px; }
+    .section-header h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 4vw, 2.8rem); color: var(--brown-dark); line-height: 1.2; margin-bottom: 14px; }
+    .section-header p { color: var(--muted); font-size: 1.02rem; }
+
+    .products { background: var(--white); border-top: 1px solid rgba(107,63,42,0.06); border-bottom: 1px solid rgba(107,63,42,0.06); }
+    .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .product-card { background: var(--cream); border-radius: var(--radius); overflow: hidden; border: 1px solid rgba(107,63,42,0.07); transition: transform 0.22s ease, box-shadow 0.22s ease; display: flex; flex-direction: column; }
+    .product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .product-media { position: relative; aspect-ratio: 4 / 4.5; overflow: hidden; background: #E8DDD2; }
+    .product-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .product-card:hover .product-media img { transform: scale(1.04); }
+    .product-badge { position: absolute; top: 14px; left: 14px; background: rgba(255,255,255,0.94); color: var(--brown); font-size: 0.72rem; font-weight: 700; padding: 7px 12px; border-radius: 999px; }
+    .product-body { padding: 22px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .product-name { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--brown-dark); line-height: 1.25; }
+    .product-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; min-height: 48px; }
+    .product-bottom { margin-top: auto; padding-top: 10px; display: flex; flex-direction: column; gap: 14px; }
+    .product-price { font-size: 1.1rem; font-weight: 700; color: var(--brown); }
+    .product-price span { font-size: 0.8rem; font-weight: 500; color: var(--muted); margin-left: 4px; }
+
+    .perks { padding-top: 0; padding-bottom: 72px; background: var(--white); }
+    .perks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .perk { background: var(--cream); border: 1px solid rgba(107,63,42,0.07); border-radius: 16px; padding: 28px 24px; text-align: center; }
+    .perk h3 { font-size: 1rem; color: var(--brown-dark); margin-bottom: 6px; }
+    .perk p { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+    .cta-wrap { padding: 0 0 72px; }
+    .cta { background: linear-gradient(135deg, #6B3F2A 0%, #8A563B 100%); color: #fff; border-radius: 28px; padding: 48px 40px; display: flex; align-items: center; justify-content: space-between; gap: 28px; box-shadow: 0 16px 40px rgba(74,42,28,0.18); }
+    .cta h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.7rem, 3.5vw, 2.4rem); margin-bottom: 10px; line-height: 1.2; }
+    .cta p { color: #F0E4D9; font-size: 1rem; max-width: 540px; }
+    .cta .btn-primary { background: #F6EADF; color: var(--brown-dark); flex-shrink: 0; }
+    .cta .btn-primary:hover { background: #fff; }
+
+    .site-footer { background: #2F1E17; color: #EBDDD2; padding: 56px 0 0; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; padding-bottom: 36px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .footer-brand .brand { color: #F8F1EB; margin-bottom: 16px; }
+    .footer-brand .brand-mark { background: rgba(255,255,255,0.1); }
+    .footer-brand p { color: #D8C8BB; font-size: 0.94rem; line-height: 1.8; max-width: 340px; }
+    .footer-col h4 { font-size: 0.82rem; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: #F3E8DE; margin-bottom: 18px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-links a { color: #D8C8BB; font-size: 0.94rem; transition: color 0.18s ease; }
+    .footer-links a:hover { color: #fff; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 16px; padding: 22px 0 30px; font-size: 0.85rem; color: #BFAFA1; flex-wrap: wrap; }
+    .footer-bottom a { color: #E8D8CA; text-decoration: underline; }
+
+    @media (max-width: 1020px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 800px) { .footer-grid { grid-template-columns: 1fr; gap: 30px; } .cta { flex-direction: column; align-items: flex-start; } }
+    @media (max-width: 700px) { .nav-links { display: none; } .hero-banner { min-height: 480px; } .hero-content { padding: 32px 24px; } .perks-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .container { width: min(1120px, calc(100% - 40px)); } .product-grid { grid-template-columns: 1fr; } .product-desc { min-height: auto; } .hero-actions { flex-direction: column; align-items: stretch; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#beranda"><span class="brand-mark" aria-hidden="true">&#127850;</span><span>Bumi Cookies</span></a>
+      <ul class="nav-links"><li><a href="#beranda">Beranda</a></li><li><a href="#produk">Produk</a></li><li><a href="#kontak">Kontak</a></li></ul>
+      <a class="btn btn-primary" href="https://wa.me/6287725235596?text=Halo%20Bumi%20Cookies%2C%20saya%20mau%20tanya%20tentang%20produk%20cookies." target="_blank" rel="noopener noreferrer">Pesan Sekarang</a>
+    </div>
+  </header>
+
+  <main id="beranda">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-banner">
+          <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=1600&q=80" alt="Aneka cookies lezat" width="1600" height="900" fetchpriority="high">
+          <div class="hero-content">
+            <p class="eyebrow">Freshly Baked with Love</p>
+            <h1>Cookies lezat untuk setiap momen manismu.</h1>
+            <p>Dibuat dari bahan berkualitas dengan rasa yang bikin nagih. Pilih cookies favoritmu dan pesan langsung lewat WhatsApp.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#produk">Lihat Produk</a>
+              <a class="btn btn-outline" href="https://wa.me/6287725235596?text=Halo%20Bumi%20Cookies%2C%20saya%20mau%20pesan%20cookies." target="_blank" rel="noopener noreferrer">Chat WhatsApp</a>
+            </div>
+            <div class="hero-note"><span>Homemade</span><span>Bahan berkualitas</span><span>Pesan mudah via WA</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section products" id="produk">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label">Etalase Produk</p>
+          <h2>Pilih Cookies Favoritmu</h2>
+          <p>Empat varian spesial yang siap menemani waktu santaimu. Tinggal klik beli, langsung terhubung ke WhatsApp kami.</p>
+        </div>
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-media"><img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=800&q=80" alt="Carrot Cheese Cookies" loading="lazy"><span class="product-badge">Favorit</span></div>
+            <div class="product-body"><h3 class="product-name">Carrot Cheese Cookies</h3><p class="product-desc">Cookies lembut dengan perpaduan rasa wortel yang manis alami.</p><div class="product-bottom"><p class="product-price">Rp 25.000 <span>/ pack</span></p><a class="btn btn-primary btn-small" href="https://wa.me/6287725235596?text=Halo%20Bumi%20Cookies%2C%20saya%20mau%20pesan%20Carrot%20Cookies." target="_blank" rel="noopener noreferrer">Beli via WhatsApp</a></div></div>
+          </article>
+          <article class="product-card">
+            <div class="product-media"><img src="ube soft cookies choco.jpeg" alt="Ube Soft Cookies Choco" loading="lazy"><span class="product-badge">Soft &amp; Lembut</span></div>
+            <div class="product-body"><h3 class="product-name">Ube Soft Cookies Choco</h3><p class="product-desc">Soft cookies dengan cita rasa ubi ungu yang khas, lembut, dan wangi.</p><div class="product-bottom"><p class="product-price">Rp 15.000 <span>/ pack</span></p><a class="btn btn-primary btn-small" href="https://wa.me/6287725235596?text=Halo%20Bumi%20Cookies%2C%20saya%20mau%20pesan%20Ube%20Soft%20Cookies." target="_blank" rel="noopener noreferrer">Beli via WhatsApp</a></div></div>
+          </article>
+          <article class="product-card">
+            <div class="product-media"><img src="https://images.unsplash.com/photo-1619149651177-b09092806f1a?auto=format&fit=crop&w=800&q=80" alt="Motinga Choco Cookies" loading="lazy"><span class="product-badge">Unik</span></div>
+            <div class="product-body"><h3 class="product-name">Moringa Choco Cookies</h3><p class="product-desc">Perpaduan unik bayam dalam cookies renyah yang lezat.</p><div class="product-bottom"><p class="product-price">Rp 15.000 <span>/ pack</span></p><a class="btn btn-primary btn-small" href="https://wa.me/6287725235596?text=Halo%20Bumi%20Cookies%2C%20saya%20mau%20pesan%20Spinach%20Cookies." target="_blank" rel="noopener noreferrer">Beli via WhatsApp</a></div></div>
+          </article>
+          <article class="product-card">
+            <div class="product-media"><img src="ube soft cookies cream cheese.jpeg" alt="Ube Soft Cookies Cream Cheese" loading="lazy"><span class="product-badge">Best Value</span></div>
+            <div class="product-body"><h3 class="product-name">Ube Soft Cookies Cream Cheese</h3><p class="product-desc">Satu pack berisi aneka mini cookies berbagai varian.</p><div class="product-bottom"><p class="product-price">Rp 15.000 <span>/ pack</span></p><a class="btn btn-primary btn-small" href="https://wa.me/6287725235596?text=Halo%20Bumi%20Cookies%2C%20saya%20mau%20pesan%20Mix%20Mini%20Cookies." target="_blank" rel="noopener noreferrer">Beli via WhatsApp</a></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="perks"><div class="container"><div class="perks-grid">
+      <div class="perk"><h3>Dibuat Fresh</h3><p>Cookies dibuat dengan bahan pilihan agar rasa dan kualitasnya terjaga.</p></div>
+      <div class="perk"><h3>Rasa Homemade</h3><p>Rasa hangat khas homemade yang cocok untuk semua suasana.</p></div>
+      <div class="perk"><h3>Pesan Praktis</h3><p>Klik tombol beli dan langsung terhubung ke WhatsApp.</p></div>
+    </div></div></div>
+
+    <div class="cta-wrap"><div class="container"><div class="cta">
+      <div><h2>Siap manjain diri dengan cookies?</h2><p>Pilih varian favoritmu, lalu kirim pesan lewat WhatsApp.</p></div>
+      <a class="btn btn-primary" href="https://wa.me/6287725235596?text=Halo%20Bumi%20Cookies%2C%20saya%20mau%20pesan%20cookies." target="_blank" rel="noopener noreferrer">Pesan via WhatsApp</a>
+    </div></div></div>
+  </main>
+
+  <footer class="site-footer" id="kontak">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="brand"><span class="brand-mark" aria-hidden="true">&#127850;</span><span>Bumi Cookies</span></div><p>Cookies homemade dengan rasa lezat dan bikin nagih.</p></div>
+        <div class="footer-col"><h4>Menu</h4><ul class="footer-links"><li><a href="#beranda">Beranda</a></li><li><a href="#produk">Etalase Produk</a></li><li><a href="#kontak">Kontak</a></li></ul></div>
+        <div class="footer-col"><h4>Kontak Kami</h4><ul class="footer-links"><li><a href="https://www.instagram.com/bumicookie" target="_blank" rel="noopener noreferrer">Instagram: @bumicookie</a></li><li><a href="https://wa.me/6287725235596" target="_blank" rel="noopener noreferrer">WhatsApp: 0877-2523-5596</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 Bumi Cookies. Semua hak cipta dilindungi.</p><p>Instagram: <a href="https://www.instagram.com/bumicookie" target="_blank" rel="noopener noreferrer">@bumicookie</a></p></div>
+    </div>
+  </footer>
+</body>
+</html>
